@@ -432,11 +432,22 @@ function getNames(presidentsArr) {
 function getDemocraticPresidents(presidentsArr){
 return presidentsArr.filter((president) => president.party === "Democratic")
 }
-console.log(filteredArr)
+console.log(getDemocraticPresidents(presidents))
 
 
 // Iteration 3 | Count Years in Office - reduce()
-function countYearsInOffice(presidentsArr) {}
+function countYearsInOffice(presidentsArr) {
+  const totalYears = presidentsArr.reduce(function (total, president) {
+    if (president.leftOffice === null) {
+      return total;
+    }
+    return total + (president.leftOffice - president.tookOffice);
+  }, 0);
+
+  return totalYears;
+}
+
+console.log(countYearsInOffice(presidents));
 
 // Iteration 4 | Sort Presidents by Birth Year - `sort()`
 function sortPresidentsByBirthYear(presidentsArr) {
@@ -445,6 +456,8 @@ function sortPresidentsByBirthYear(presidentsArr) {
       return 1;
     } else if (elemn1.birthYear < elemn2.birthYear) {
       return -1;
+    } else {
+      return 0;
     }
   });
 }
